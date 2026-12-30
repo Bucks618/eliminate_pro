@@ -4,6 +4,7 @@ import SwiftUI
 
 struct SettingsView: View {
     @EnvironmentObject var gameViewModel: GameViewModel
+    @EnvironmentObject var audioManager: AudioManager
     @Environment(\.presentationMode) var presentationMode
     
     var body: some View {
@@ -18,21 +19,64 @@ struct SettingsView: View {
                             .foregroundColor(.white)
                             .padding()
                         
-                        // Settings Group
+                        // Audio Settings Group
+                        VStack(spacing: 0) {
+                            SettingToggle(title: "Sound Effects", isOn: $audioManager.soundEnabled)
+                            Divider().background(GameTheme.textColorMuted).padding(.leading)
+                            
+                            SettingToggle(title: "Music", isOn: $audioManager.musicEnabled)
+                            Divider().background(GameTheme.textColorMuted).padding(.leading)
+                            
+                            SettingToggle(title: "Haptics", isOn: $gameViewModel.gameSettings.hapticsEnabled)
+                        }
+                        .panelBackground()
+                        .padding(.horizontal)
+                        
+                        // Audio Volume Sliders
+                        VStack(spacing: GameTheme.mediumSpacing) {
+                            Text("AUDIO VOLUME")
+                                .font(GameTheme.bodyFont)
+                                .foregroundColor(GameTheme.textColorMuted)
+                                .padding(.top)
+                            
+                            VStack(alignment: .leading, spacing: GameTheme.smallSpacing) {
+                                Text("Master Volume")
+                                    .font(GameTheme.bodyFont)
+                                    .foregroundColor(.white)
+                                
+                                Slider(value: $audioManager.masterVolume, in: 0...1.0)
+                                    .accentColor(GameTheme.accentCyan)
+                            }
+                            
+                            VStack(alignment: .leading, spacing: GameTheme.smallSpacing) {
+                                Text("Sound Effects")
+                                    .font(GameTheme.bodyFont)
+                                    .foregroundColor(.white)
+                                
+                                Slider(value: $audioManager.soundVolume, in: 0...1.0)
+                                    .accentColor(GameTheme.accentCyan)
+                            }
+                            
+                            VStack(alignment: .leading, spacing: GameTheme.smallSpacing) {
+                                Text("Music")
+                                    .font(GameTheme.bodyFont)
+                                    .foregroundColor(.white)
+                                
+                                Slider(value: $audioManager.musicVolume, in: 0...1.0)
+                                    .accentColor(GameTheme.accentCyan)
+                            }
+                        }
+                        .padding()
+                        .panelBackground()
+                        .padding(.horizontal)
+                        
+                        // Game Settings Group
                         VStack(spacing: 0) {
                             SettingToggle(title: "Enable Zoom", isOn: $gameViewModel.gameSettings.enableZoom)
                             Divider().background(GameTheme.textColorMuted).padding(.leading)
                             
                             SettingToggle(title: "Auto Fire", isOn: $gameViewModel.gameSettings.enableAutoFire)
                             Divider().background(GameTheme.textColorMuted).padding(.leading)
-                            
-                            SettingToggle(title: "Sound", isOn: $gameViewModel.gameSettings.soundEnabled)
-                            Divider().background(GameTheme.textColorMuted).padding(.leading)
-                            
-                            SettingToggle(title: "Music", isOn: $gameViewModel.gameSettings.musicEnabled)
-                            Divider().background(GameTheme.textColorMuted).padding(.leading)
-                            
-                            SettingToggle(title: "Haptics", isOn: $gameViewModel.gameSettings.hapticsEnabled)
                         }
                         .panelBackground()
                         .padding(.horizontal)
@@ -61,6 +105,10 @@ struct SettingsView: View {
                             .foregroundColor(.white)
                     }
                 }
+            }
+            .onDisappear {
+                // Update audio volumes when leaving settings
+                audioManager.updateVolumes()
             }
         }
         .navigationViewStyle(StackNavigationViewStyle())
