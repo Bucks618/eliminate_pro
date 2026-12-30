@@ -22,11 +22,42 @@ enum GameData {
     
     // MARK: - Maps
     static let defaultMaps: [MapInfo] = [
-        MapInfo(id: "midnight", name: "Midnight", description: "Dark urban environment", minPlayers: 2, maxPlayers: 8),
-        MapInfo(id: "reactor", name: "Reactor", description: "Industrial facility", minPlayers: 2, maxPlayers: 8),
+        MapInfo(id: "midnight", name: "Midnight", description: "Dark urban environment with tight corridors", minPlayers: 2, maxPlayers: 8),
+        MapInfo(id: "reactor", name: "Reactor", description: "Industrial facility with multiple levels", minPlayers: 2, maxPlayers: 8),
         MapInfo(id: "facility", name: "Facility", description: "Clean laboratory setting", minPlayers: 2, maxPlayers: 8),
-        MapInfo(id: "outpost", name: "Outpost", description: "Desert installation", minPlayers: 2, maxPlayers: 8)
+        MapInfo(id: "outpost", name: "Outpost", description: "Desert installation with long sight lines", minPlayers: 2, maxPlayers: 8)
     ]
+    
+    // MARK: - Weapon Upgrades
+    static let weaponUpgrades: [WeaponUpgrade] = [
+        WeaponUpgrade(id: "damage_boost", name: "Damage Boost", upgradeDescription: "+20% damage", cost: 500),
+        WeaponUpgrade(id: "extended_mag", name: "Extended Mag", upgradeDescription: "+50% magazine size", cost: 400),
+        WeaponUpgrade(id: "quick_reload", name: "Quick Reload", upgradeDescription: "-30% reload time", cost: 350),
+        WeaponUpgrade(id: "scope", name: "Scope", upgradeDescription: "+1x zoom", cost: 300)
+    ]
+    
+    // MARK: - Armor Upgrades
+    static let armorUpgrades: [ArmorUpgrade] = [
+        ArmorUpgrade(id: "shield_regen", name: "Shield Regen", upgradeDescription: "Regenerate shield over time", cost: 600),
+        ArmorUpgrade(id: "speed_boost", name: "Speed Boost", upgradeDescription: "+15% movement speed", cost: 450),
+        ArmorUpgrade(id: "jump_enhancer", name: "Jump Enhancer", upgradeDescription: "+50% jump height", cost: 400),
+        ArmorUpgrade(id: "aquatic_training", name: "Aquatic Training", upgradeDescription: "Faster underwater movement", cost: 500)
+    ]
+}
+
+// MARK: - Upgrade Models
+struct WeaponUpgrade: Identifiable, Codable {
+    let id: String
+    let name: String
+    let upgradeDescription: String
+    let cost: Int
+}
+
+struct ArmorUpgrade: Identifiable, Codable {
+    let id: String
+    let name: String
+    let upgradeDescription: String
+    let cost: Int
 }
 
 // MARK: - Map Info Structure
